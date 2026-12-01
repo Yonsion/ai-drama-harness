@@ -1,6 +1,12 @@
 {
-  "_note": "单价需按百炼控制台当前价格自行填写；为 null 时 cost.py 只统计用量不计费。可在项目目录放同名文件覆盖。",
+  "_note": "单价需按各平台控制台当前价格自行填写；null 时 cost.py 只统计用量不计费。video 按『模型 → 档位』（happyhorse 为分辨率，kling 为 std/pro）。可在项目目录放同名文件覆盖。",
   "currency": "CNY",
-  "image_per_image": null,
-  "video_per_second": { "480P": null, "720P": null, "1080P": null }
+  "image_per_image": { "qwen-image-3.0-pro": null },
+  "video_per_second": {
+    "happyhorse-1.1": { "480P": null, "720P": null, "1080P": null },
+    "kling-v3-turbo": { "std": null, "pro": null },
+    "kling-v3": { "std": null, "pro": null },
+    "kling-v3-omni": { "std": null, "pro": null },
+    "kling-v4": { "std": null, "pro": null }
+  }
 }

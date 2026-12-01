@@ -117,6 +117,18 @@
     },
     "qa": {
       "type": "object"
+    },
+    "image_model": {
+      "type": "string",
+      "description": "optional per-shot image model key (config/models.json)"
+    },
+    "video_model": {
+      "type": "string",
+      "description": "optional per-shot video model key (config/models.json)"
+    },
+    "video_tier": {
+      "type": "string",
+      "description": "optional quality tier: 480P/720P/1080P or std/pro"
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema"

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Cost tracking from ledger.jsonl.
+"""Cost tracking from ledger.jsonl, per model.
 
   cost.py report   --project projects/demo
-  cost.py estimate --images 120 --video-seconds 900 [--res 720P] [--project projects/demo]
+  cost.py estimate --images 120 --video-seconds 900 [--image-model K] [--video-model K] [--tier 720P]
+                   [--project projects/demo]
 
-Unit prices come from config/pricing.json (or <project>/pricing.json override).
-If a price is null only usage is reported.
+Unit prices come from config/pricing.json (or <project>/pricing.json override):
+  image_per_image[model], video_per_second[model][tier]
+A null/missing price means "usage only".
 """
 import argparse
 import collections
@@ -33,48 +35,56 @@ def main():
     ap.add_argument("--project")
     ap.add_argument("--images", type=int, default=0)
     ap.add_argument("--video-seconds", type=float, default=0)
-    ap.add_argument("--res", default="720P")
+    ap.add_argument("--image-model", default=c.DEFAULT_MODELS["image"])
+    ap.add_argument("--video-model", default=c.DEFAULT_MODELS["video"])
+    ap.add_argument("--tier", default="720P")
     args = ap.parse_args()
 
     pdir = c.project_dir(args.project) if args.project else None
     pricing = load_pricing(pdir)
     cur = pricing.get("currency", "CNY")
-    img_price = pricing.get("image_per_image")
-    vid_price = (pricing.get("video_per_second") or {})
+    img_prices = pricing.get("image_per_image") or {}
+    vid_prices = pricing.get("video_per_second") or {}
 
     if args.cmd == "estimate":
-        p = vid_price.get(args.res)
-        total = None
-        if img_price is not None or p is not None:
-            total = (img_price or 0) * args.images + (p or 0) * args.video_seconds
-        print(f"images={args.images} video_seconds={args.video_seconds} res={args.res}")
+        ip = img_prices.get(args.image_model)
+        vp = (vid_prices.get(args.video_model) or {}).get(args.tier)
+        total = None if (ip is None and vp is None) else (ip or 0) * args.images + (vp or 0) * args.video_seconds
+        print(f"images={args.images} ({args.image_model})  video={args.video_seconds}s ({args.video_model}/{args.tier})")
         print(f"estimated cost: {money(total, cur)}")
         return
 
     if not pdir:
         c.die("--project required for report")
-    images, secs = 0, collections.Counter()
+    images, secs = collections.Counter(), collections.Counter()
     for line in (pdir / "ledger.jsonl").read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         e = json.loads(line)
         if e.get("kind") == "image":
-            images += e.get("count", 1)
+            images[e.get("model", "?")] += e.get("count", 1)
         elif e.get("kind") == "video":
-            secs[e.get("resolution", "720P")] += e.get("seconds", 0)
+            secs[(e.get("model", "?"), e.get("tier") or e.get("resolution", "?"))] += e.get("seconds", 0)
+
     total, priced = 0.0, True
-    print(f"images generated: {images}")
-    if img_price is None:
-        priced = priced and images == 0
-    else:
-        total += images * img_price
-    for res, s in secs.items():
-        print(f"video {res}: {s}s")
-        if vid_price.get(res) is None:
+    for model, n in images.items():
+        print(f"image  {model}: {n} images")
+        p = img_prices.get(model)
+        if p is None:
             priced = False
         else:
-            total += s * vid_price[res]
-    print(f"total cost: {money(total if priced else None, cur)}")
+            total += n * p
+    for (model, tier), s in secs.items():
+        print(f"video  {model} [{tier}]: {s}s")
+        p = (vid_prices.get(model) or {}).get(tier)
+        if p is None:
+            priced = False
+        else:
+            total += s * p
+    if not images and not secs:
+        print("no usage recorded yet")
+    print(f"total cost: {money(total if priced else None, cur)}"
+          + ("" if priced else "  (some prices unset -> usage only)"))
 
 
 if __name__ == "__main__":

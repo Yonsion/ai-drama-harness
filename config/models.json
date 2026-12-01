@@ -1,0 +1,41 @@
+{
+  "_note": "可用模型注册表。key 是在 --model / project.json / shot.json 里使用的名字。项目目录下的 models.json 可追加或覆盖同名项。",
+  "image": {
+    "qwen-image-3.0-pro": {
+      "provider": "dashscope", "protocol": "qwen_image", "model": "qwen-image-3.0-pro",
+      "max_refs": 3, "negative_prompt": true
+    }
+  },
+  "video": {
+    "happyhorse-1.1": {
+      "provider": "dashscope", "protocol": "happyhorse",
+      "i2v_model": "happyhorse-1.1-i2v", "t2v_model": "happyhorse-1.1-t2v",
+      "duration": [3, 15], "audio": "native", "seed": true,
+      "tiers": ["480P", "720P", "1080P"], "default_tier": "720P"
+    },
+    "kling-v3-turbo": {
+      "provider": "dashscope", "protocol": "kling", "model": "kling/kling-v3-turbo-video-generation",
+      "duration": [3, 15], "audio": "native",
+      "tiers": ["std", "pro"], "default_tier": "std",
+      "resolution_map": {"480P": "std", "720P": "std", "1080P": "pro"}
+    },
+    "kling-v3": {
+      "provider": "dashscope", "protocol": "kling", "model": "kling/kling-v3-video-generation",
+      "duration": [3, 15], "audio": "optional",
+      "tiers": ["std", "pro"], "default_tier": "std",
+      "resolution_map": {"480P": "std", "720P": "std", "1080P": "pro"}
+    },
+    "kling-v3-omni": {
+      "provider": "dashscope", "protocol": "kling", "model": "kling/kling-v3-omni-video-generation",
+      "duration": [3, 15], "audio": "optional",
+      "tiers": ["std", "pro"], "default_tier": "std",
+      "resolution_map": {"480P": "std", "720P": "std", "1080P": "pro"}
+    },
+    "kling-v4": {
+      "provider": "dashscope", "protocol": "kling", "model": "kling/kling-v4-video-generation",
+      "duration": [3, 30], "audio": "native",
+      "tiers": ["std", "pro"], "default_tier": "pro",
+      "resolution_map": {"480P": "std", "720P": "std", "1080P": "pro"}
+    }
+  }
+}

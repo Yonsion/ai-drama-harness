@@ -13,10 +13,11 @@ from pathlib import Path
 
 DEFAULT_BASE = "https://dashscope.aliyuncs.com"
 
+# Registry keys from config/models.json. Per-call override order:
+#   --model flag  >  shot.image_model / shot.video_model  >  project.json "models"  >  these defaults
 DEFAULT_MODELS = {
     "image": "qwen-image-3.0-pro",
-    "video_i2v": "happyhorse-1.1-i2v",
-    "video_t2v": "happyhorse-1.1-t2v",
+    "video": "happyhorse-1.1",
 }
 
 # aspect ratio -> image size ("W*H"). Kept <= 2,250,000 px to stay in the 1k billing tier.
@@ -148,3 +149,16 @@ def ledger_append(pdir, **entry):
     entry = {"at": now(), **entry}
     with open(Path(pdir) / "ledger.jsonl", "a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+def redact_json(obj, limit=60):
+    """Pretty JSON for --dry-run with long media/base64 strings truncated."""
+    def walk(x):
+        if isinstance(x, dict):
+            return {k: walk(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [walk(v) for v in x]
+        if isinstance(x, str) and x.startswith("data:") and len(x) > limit:
+            return x[:limit] + "...(truncated)"
+        return x
+    return json.dumps(walk(obj), ensure_ascii=False, indent=2)

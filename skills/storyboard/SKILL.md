@@ -15,4 +15,5 @@ description: 把一集剧本拆成镜头级分镜 JSON：景别、运镜、时�
 - `dialogue[]`：`speaker/text/emotion`；`subtitle`：该镜头字幕（通常与台词一致，可精简）。
 - `reference_images`：最多 3 张，路径相对项目，优先角色定妆图 + 场景图。
 - `mode`：默认 `i2v`；人物多、动作大或首帧难以静态表达的镜头可用 `t2v`（此时无首帧）。
+- 可选字段：`image_model`、`video_model`、`video_tier`，仅在个别镜头需要换模型/档位时填写，默认留空走项目配置。
 - 镜头间保持视线方向、位置、服装连续。
