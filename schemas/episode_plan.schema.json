@@ -1,0 +1,75 @@
+{
+  "title": "Episode plan (plan/episode_plan.json)",
+  "type": "object",
+  "required": [
+    "episodes"
+  ],
+  "properties": {
+    "episodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "source_chapters",
+          "goal",
+          "hook",
+          "beats"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "source_chapters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "goal": {
+            "type": "string",
+            "description": "mini goal of this episode"
+          },
+          "hook": {
+            "type": "string",
+            "description": "cliffhanger / opening hook"
+          },
+          "beats": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "plants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "foreshadowing ids planted"
+          },
+          "payoffs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "foreshadowing ids resolved"
+          },
+          "est_shots": {
+            "type": "integer"
+          },
+          "est_seconds": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

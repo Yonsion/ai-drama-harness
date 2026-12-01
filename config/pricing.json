@@ -1,0 +1,6 @@
+{
+  "_note": "单价需按百炼控制台当前价格自行填写；为 null 时 cost.py 只统计用量不计费。可在项目目录放同名文件覆盖。",
+  "currency": "CNY",
+  "image_per_image": null,
+  "video_per_second": { "480P": null, "720P": null, "1080P": null }
+}

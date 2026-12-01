@@ -1,0 +1,8 @@
+{
+  "id": "guofeng-realistic",
+  "name": "国风写实",
+  "prompt_prefix": "国风古装影视质感，电影级打光，细腻面部与服饰纹理，柔和景深，色调典雅",
+  "negative_prompt": "低质量，畸形手指，多余肢体，文字乱码，水印，卡通感，过曝",
+  "video_resolution": "720P",
+  "prompt_extend": true
+}

@@ -1,0 +1,8 @@
+{
+  "id": "anime-cel",
+  "name": "日漫赛璐璐",
+  "prompt_prefix": "日系动画赛璐璐风格，清晰线稿，明快配色，大眼睛角色，高质量动画电影背景",
+  "negative_prompt": "低质量，畸形手指，多余肢体，文字乱码，水印，写实照片感",
+  "video_resolution": "720P",
+  "prompt_extend": true
+}

@@ -1,0 +1,8 @@
+{
+  "id": "3d-guoman",
+  "name": "3D国漫",
+  "prompt_prefix": "3D国漫风格，精致建模，次世代渲染，体积光，丰富材质细节，电影构图",
+  "negative_prompt": "低质量，畸形手指，多余肢体，文字乱码，水印，二维平面感",
+  "video_resolution": "720P",
+  "prompt_extend": true
+}

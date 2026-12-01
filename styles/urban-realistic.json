@@ -1,0 +1,8 @@
+{
+  "id": "urban-realistic",
+  "name": "都市写实",
+  "prompt_prefix": "现代都市电影写实风格，自然光，真实肤质，浅景深，胶片质感，生活化场景",
+  "negative_prompt": "低质量，畸形手指，多余肢体，文字乱码，水印，夸张滤镜，卡通感",
+  "video_resolution": "720P",
+  "prompt_extend": true
+}

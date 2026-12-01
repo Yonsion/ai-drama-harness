@@ -1,0 +1,123 @@
+{
+  "title": "Shot (episodes/epNN/shots/NNN.json)",
+  "type": "object",
+  "required": [
+    "shot_id",
+    "episode",
+    "scene",
+    "duration_sec",
+    "mode",
+    "image_prompt",
+    "video_prompt",
+    "status"
+  ],
+  "properties": {
+    "shot_id": {
+      "type": "string",
+      "description": "e.g. ep01_003"
+    },
+    "episode": {
+      "type": "string"
+    },
+    "scene": {
+      "type": "string"
+    },
+    "duration_sec": {
+      "type": "number",
+      "description": "3-15, clamped by gen_video.py"
+    },
+    "shot_size": {
+      "type": "string",
+      "enum": [
+        "远景",
+        "全景",
+        "中景",
+        "近景",
+        "特写"
+      ]
+    },
+    "camera": {
+      "type": "string",
+      "description": "camera move, e.g. 缓慢推近"
+    },
+    "description": {
+      "type": "string",
+      "description": "human readable summary"
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reference_images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "max 3, paths relative to project (character sheets / scene plate)"
+    },
+    "dialogue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "speaker",
+          "text"
+        ],
+        "properties": {
+          "speaker": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "emotion": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "image_prompt": {
+      "type": "string",
+      "description": "first-frame prompt; style prefix is added by gen_image.py"
+    },
+    "video_prompt": {
+      "type": "string",
+      "description": "motion/camera/action only; do NOT repeat dialogue (gen_video.py appends it)"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "i2v",
+        "t2v"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "frame_generated",
+        "frame_approved",
+        "video_generating",
+        "video_generated",
+        "qa_passed",
+        "approved",
+        "failed"
+      ]
+    },
+    "assets": {
+      "type": "object"
+    },
+    "generation": {
+      "type": "object"
+    },
+    "qa": {
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

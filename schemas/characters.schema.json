@@ -1,0 +1,63 @@
+{
+  "title": "Characters (bible/characters.json)",
+  "type": "object",
+  "required": [
+    "characters"
+  ],
+  "properties": {
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "appearance",
+          "personality"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "age": {
+            "type": "string"
+          },
+          "appearance": {
+            "type": "string",
+            "description": "fixed look: face, hair, body, signature items"
+          },
+          "outfits": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "personality": {
+            "type": "string"
+          },
+          "voice": {
+            "type": "string",
+            "description": "voice description reused in every video prompt"
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "sheet_image": {
+            "type": "string",
+            "description": "path to approved design sheet"
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
